@@ -1,0 +1,11 @@
+.temp/
+.vscode/
+
+# Local env files
+*.local
+.env
+.env.*
+
+# Server configs and secrets
+server/config.local.yaml
+server/resources/*.json

@@ -1,0 +1,354 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Image Generation Schema",
+  "type": "object",
+  "required": [
+    "image"
+  ],
+  "properties": {
+    "image": {
+      "type": "object",
+      "required": [
+        "canvas",
+        "objects"
+      ],
+      "properties": {
+        "canvas": {
+          "type": "object",
+          "required": [
+            "overall_tone",
+            "lighting",
+            "background_material",
+            "camera",
+            "brand_mood",
+            "color_palette"
+          ],
+          "properties": {
+            "overall_tone": {
+              "type": "string",
+              "description": "전체 이미지의 전반적 무드, ex: minimalist_luxury, clean_beauty"
+            },
+            "lighting": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "조명 스타일 목록, ex: [\"softbox_diffused\", \"caustics_through_glass\"]"
+            },
+            "background_material": {
+              "type": "string",
+              "description": "배경/바닥의 재질, ex: neutral_beige_stone"
+            },
+            "camera": {
+              "type": "object",
+              "required": [
+                "lens",
+                "aperture_f",
+                "depth_of_field",
+                "angle"
+              ],
+              "properties": {
+                "lens": {
+                  "type": "string",
+                  "description": "촬영 렌즈 느낌, ex: macro_100mm"
+                },
+                "aperture_f": {
+                  "type": "number",
+                  "description": "조리개 값, ex: 2.8"
+                },
+                "depth_of_field": {
+                  "type": "string",
+                  "description": "심도 정도, ex: shallow, deep"
+                },
+                "angle": {
+                  "type": "string",
+                  "description": "촬영 앵글, ex: eye_level, forty_five_degree"
+                }
+              }
+            },
+            "brand_mood": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "브랜드 분위기/무드, ex: [\"aesop_style\", \"clean_beauty\"]"
+            },
+            "color_palette": {
+              "type": "object",
+              "properties": {
+                "primary_colors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^#[0-9A-Fa-f]{6}$"
+                  },
+                  "description": "HEX 기반 주요 컬러, ex: [\"#F3E7D8\"]"
+                },
+                "accent_colors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^#[0-9A-Fa-f]{6}$"
+                  },
+                  "description": "포인트 컬러, ex: [\"#D9A441\"]"
+                },
+                "temperature": {
+                  "type": "string",
+                  "enum": [
+                    "warm",
+                    "neutral",
+                    "cool"
+                  ],
+                  "description": "warm/neutral/cool"
+                },
+                "saturation": {
+                  "type": "string",
+                  "enum": [
+                    "muted",
+                    "balanced",
+                    "vivid"
+                  ],
+                  "description": "muted/balanced/vivid"
+                }
+              }
+            }
+          }
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "role",
+              "type",
+              "category",
+              "material",
+              "finish",
+              "highlight_intensity"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "오브젝트 고유 ID"
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "product_focus",
+                  "supporting_product",
+                  "prop",
+                  "text_block"
+                ],
+                "description": "오브젝트 역할"
+              },
+              "type": {
+                "type": "string",
+                "description": "오브젝트 유형, ex: cosmetic_dropper_bottle, flower_prop"
+              },
+              "category": {
+                "type": "string",
+                "description": "제품 카테고리, ex: serum, cream"
+              },
+              "material": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "재질 목록, ex: [\"frosted_amber_glass\", \"metallic_cap\"]"
+              },
+              "finish": {
+                "type": "string",
+                "description": "표면 마감, ex: glossy, matte"
+              },
+              "shape": {
+                "type": "string",
+                "description": "오브젝트의 형태, ex: cylindrical_bottle"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "디테일 효과, ex: [\"water_droplets\", \"condensation\"]"
+              },
+              "highlight_intensity": {
+                "type": "string",
+                "enum": [
+                  "soft",
+                  "medium",
+                  "strong"
+                ],
+                "description": "soft/medium/strong"
+              },
+              "position": {
+                "type": "object",
+                "properties": {
+                  "anchor": {
+                    "type": "string",
+                    "description": "기준 위치 anchor, ex: center, left"
+                  },
+                  "offset_x": {
+                    "type": "number",
+                    "description": "x축 오프셋 (px 또는 % 기준)"
+                  },
+                  "offset_y": {
+                    "type": "number",
+                    "description": "y축 오프셋"
+                  },
+                  "z_index": {
+                    "type": "number",
+                    "description": "렌더링 우선순위 (클수록 전면)"
+                  }
+                }
+              },
+              "physics": {
+                "type": "object",
+                "properties": {
+                  "pose": {
+                    "type": "string",
+                    "enum": [
+                      "standing",
+                      "lying",
+                      "tilted",
+                      "floating"
+                    ],
+                    "description": "standing/lying/tilted/floating"
+                  },
+                  "interaction": {
+                    "type": "string",
+                    "description": "on_stone_podium/in_splash, etc."
+                  }
+                }
+              },
+              "text_block": {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "type": "string",
+                    "description": "텍스트 내용"
+                  },
+                  "font_style": {
+                    "type": "string",
+                    "enum": [
+                      "serif",
+                      "sans_serif",
+                      "elegant_serif"
+                    ],
+                    "description": "serif/sans_serif/elegant_serif"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "텍스트 컬러 (이름 또는 HEX)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "from",
+              "to",
+              "kind",
+              "payload"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "관계 고유 ID"
+              },
+              "from": {
+                "type": "string",
+                "description": "관계 출발 오브젝트 id"
+              },
+              "to": {
+                "type": "string",
+                "description": "관계 대상 오브젝트 id"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "spatial",
+                  "semantic",
+                  "interaction"
+                ],
+                "description": "spatial / semantic / interaction"
+              },
+              "payload": {
+                "type": "object",
+                "description": "payload는 kind 값에 따라 달라짐. SpatialRelationPayload 예: { \"relative_position\": \"right_of\", \"distance\": \"close\", \"alignment\": \"aligned_center\" }. SemanticRelationPayload 예: { \"relation_type\": \"describes\" }. InteractionRelationPayload 예: { \"relation_type\": \"wraps\" }"
+              }
+            }
+          }
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "string",
+              "description": "spec 버전"
+            },
+            "preset_id": {
+              "type": "string",
+              "description": "프리셋/템플릿 ID"
+            },
+            "experiment_id": {
+              "type": "string",
+              "description": "실험/테스트 목적 ID"
+            },
+            "model_family": {
+              "type": "string",
+              "description": "mj/sdxl/flux/runway 등"
+            }
+          }
+        }
+      }
+    },
+    "global_negative": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "전역 네거티브 프롬프트"
+    },
+    "prompt_output": {
+      "type": "object",
+      "properties": {
+        "positive_prompt": {
+          "type": "string",
+          "description": "최종 positive prompt"
+        },
+        "negative_prompt": {
+          "type": "string",
+          "description": "최종 negative prompt"
+        },
+        "chunks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "source",
+              "text"
+            ],
+            "properties": {
+              "source": {
+                "type": "string",
+                "description": "\"canvas\" | \"object:<id>\" | \"relation:<id>\""
+              },
+              "text": {
+                "type": "string",
+                "description": "해당 요소가 생성한 문장 조각"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

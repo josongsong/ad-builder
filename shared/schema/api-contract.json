@@ -1,0 +1,320 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PhotoShot Generation API Contract",
+  "description": "이미지 생성 API 계약 정의",
+  "version": "1.0.0",
+  "endpoints": {
+    "POST /api/v1/photoshots/generate": {
+      "description": "PhotoShot 이미지 생성 요청",
+      "request": {
+        "$ref": "#/definitions/PhotoShotGenerateRequest"
+      },
+      "response": {
+        "$ref": "#/definitions/PhotoShotGenerateResponse"
+      }
+    }
+  },
+  "definitions": {
+    "PhotoShotGenerateRequest": {
+      "type": "object",
+      "description": "PhotoShot 생성 요청 페이로드",
+      "properties": {
+        "client_request_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "클라이언트에서 생성한 요청 고유 ID",
+          "nullable": true
+        },
+        "canvas": {
+          "type": "object",
+          "description": "캔버스 설정 (width, height, attributes 등)",
+          "nullable": true,
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "캔버스 ID"
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "캔버스 너비"
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "캔버스 높이"
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "nullable": true,
+              "description": "종횡비"
+            },
+            "global_prompt": {
+              "type": "string",
+              "description": "전역 프롬프트"
+            },
+            "negative_prompt": {
+              "type": "string",
+              "default": "",
+              "description": "네거티브 프롬프트"
+            }
+          },
+          "required": ["id", "width", "height", "global_prompt"]
+        },
+        "elements": {
+          "type": "array",
+          "description": "오브젝트 요소 리스트",
+          "nullable": true,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "오브젝트 ID"
+              },
+              "type": {
+                "type": "string",
+                "enum": ["image_subject", "text_block"],
+                "description": "오브젝트 타입"
+              },
+              "role": {
+                "type": "string",
+                "nullable": true,
+                "description": "역할 (focus, headline 등)"
+              },
+              "bbox": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "integer",
+                    "description": "X 좌표"
+                  },
+                  "y": {
+                    "type": "integer",
+                    "description": "Y 좌표"
+                  },
+                  "w": {
+                    "type": "integer",
+                    "description": "너비"
+                  },
+                  "h": {
+                    "type": "integer",
+                    "description": "높이"
+                  }
+                },
+                "required": ["x", "y", "w", "h"]
+              },
+              "z_index": {
+                "type": "integer",
+                "description": "Z 인덱스"
+              },
+              "prompt": {
+                "type": "string",
+                "description": "프롬프트"
+              },
+              "reference_image_url": {
+                "type": "string",
+                "nullable": true,
+                "description": "참조 이미지 URL (image_subject 전용)"
+              },
+              "subject_strength": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0,
+                "default": 0.8,
+                "description": "주체 강도 (image_subject 전용)"
+              },
+              "content": {
+                "type": "string",
+                "nullable": true,
+                "description": "텍스트 내용 (text_block 전용)"
+              },
+              "copy_fixed": {
+                "type": "boolean",
+                "default": false,
+                "description": "텍스트 고정 여부 (text_block 전용)"
+              }
+            },
+            "required": ["id", "type", "bbox", "z_index", "prompt"]
+          }
+        },
+        "objects": {
+          "type": "array",
+          "description": "Canvas 오브젝트 리스트 (CanvasInput 형식)",
+          "nullable": true,
+          "items": {
+            "$ref": "#/definitions/CanvasObject"
+          }
+        },
+        "brand_profile": {
+          "type": "object",
+          "nullable": true,
+          "description": "브랜드 프로필",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "브랜드 프로필 ID"
+            },
+            "tone": {
+              "type": "string",
+              "description": "브랜드 톤 (luxury, minimalist 등)"
+            },
+            "primary_colors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [],
+              "description": "주요 색상 리스트"
+            }
+          },
+          "required": ["id", "tone"]
+        }
+      },
+      "additionalProperties": true
+    },
+    "PhotoShotGenerateResponse": {
+      "type": "object",
+      "description": "PhotoShot 생성 응답",
+      "properties": {
+        "client_request_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "클라이언트에서 전달한 요청 ID",
+          "nullable": true
+        },
+        "server_task_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "서버에서 생성한 작업 고유 ID (이미지 저장 경로에 사용)"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "processing", "completed", "failed"],
+          "default": "pending",
+          "description": "작업 상태"
+        },
+        "message": {
+          "type": "string",
+          "nullable": true,
+          "description": "상태 메시지"
+        },
+        "estimated_time": {
+          "type": "integer",
+          "nullable": true,
+          "description": "예상 소요 시간 (초)"
+        }
+      },
+      "required": ["server_task_id", "status"]
+    },
+    "TaskStatus": {
+      "type": "object",
+      "description": "테스크 상태 정보",
+      "properties": {
+        "server_task_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "서버 작업 ID"
+        },
+        "client_request_id": {
+          "type": "string",
+          "format": "uuid",
+          "nullable": true,
+          "description": "클라이언트 요청 ID"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "processing", "completed", "failed"],
+          "description": "작업 상태"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "작업 생성 시간"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "작업 업데이트 시간"
+        },
+        "output_path": {
+          "type": "string",
+          "nullable": true,
+          "description": "생성된 이미지 출력 경로 (서버 UUID 기반)"
+        },
+        "metadata": {
+          "type": "object",
+          "nullable": true,
+          "description": "작업 메타데이터",
+          "additionalProperties": true
+        }
+      },
+      "required": ["server_task_id", "status", "created_at", "updated_at"]
+    },
+    "CanvasObject": {
+      "type": "object",
+      "description": "Canvas 오브젝트",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "오브젝트 ID"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["image_subject", "text_block"],
+          "description": "오브젝트 타입"
+        },
+        "role": {
+          "type": "string",
+          "nullable": true,
+          "description": "역할 (focus, headline 등)"
+        },
+        "bbox": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "integer"
+            },
+            "y": {
+              "type": "integer"
+            },
+            "w": {
+              "type": "integer"
+            },
+            "h": {
+              "type": "integer"
+            }
+          },
+          "required": ["x", "y", "w", "h"]
+        },
+        "z_index": {
+          "type": "integer"
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "reference_image_url": {
+          "type": "string",
+          "nullable": true
+        },
+        "subject_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.8
+        },
+        "content": {
+          "type": "string",
+          "nullable": true
+        },
+        "copy_fixed": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": ["id", "type", "bbox", "z_index", "prompt"],
+      "additionalProperties": true
+    }
+  }
+}
+

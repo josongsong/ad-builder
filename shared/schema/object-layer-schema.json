@@ -1,0 +1,190 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Object Layer Schema",
+  "type": "object",
+  "required": [
+    "id",
+    "role",
+    "type",
+    "category",
+    "material",
+    "finish",
+    "highlight_intensity"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "오브젝트 고유 ID"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "product_focus",
+        "supporting_product",
+        "prop",
+        "text_block"
+      ],
+      "description": "오브젝트 역할"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "cosmetic_dropper_bottle",
+        "jar",
+        "tube",
+        "cushion_case"
+      ],
+      "description": "제품 유형"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "serum",
+        "ampoule",
+        "cream",
+        "toner",
+        "lip"
+      ],
+      "description": "제품 카테고리"
+    },
+    "material": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "frosted_amber_glass",
+          "clear_glass",
+          "translucent_glass",
+          "metallic_cap"
+        ]
+      },
+      "minItems": 1,
+      "description": "재질"
+    },
+    "finish": {
+      "type": "string",
+      "enum": [
+        "matte",
+        "semi_matte",
+        "satin",
+        "glossy",
+        "metallic"
+      ],
+      "description": "표면 마감"
+    },
+    "shape": {
+      "type": "string",
+      "enum": [
+        "cylindrical_bottle",
+        "rectangular_bottle",
+        "round_jar"
+      ],
+      "description": "제품 모양"
+    },
+    "details": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "water_droplets",
+          "condensation",
+          "crisp_refraction",
+          "clean_reflection"
+        ]
+      },
+      "description": "디테일 효과"
+    },
+    "highlight_intensity": {
+      "type": "string",
+      "enum": [
+        "soft",
+        "medium",
+        "strong"
+      ],
+      "description": "반사광 강도"
+    },
+    "physics": {
+      "type": "object",
+      "properties": {
+        "pose": {
+          "type": "string",
+          "enum": [
+            "standing",
+            "lying",
+            "tilted",
+            "floating"
+          ],
+          "description": "물리적 배치"
+        },
+        "interaction": {
+          "type": "string",
+          "enum": [
+            "none",
+            "on_stone_podium",
+            "in_splash"
+          ],
+          "description": "환경 상호작용"
+        }
+      }
+    },
+    "position": {
+      "type": "object",
+      "properties": {
+        "anchor": {
+          "type": "string",
+          "enum": [
+            "center",
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ],
+          "description": "정렬 기준"
+        },
+        "offset": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "description": "위치 오프셋"
+        }
+      }
+    },
+    "text_block": {
+      "type": "object",
+      "properties": {
+        "font_style": {
+          "type": "string",
+          "enum": [
+            "elegant_serif",
+            "sans_serif_modern"
+          ],
+          "description": "텍스트 스타일"
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "gold",
+            "white",
+            "black"
+          ],
+          "description": "텍스트 색"
+        },
+        "content": {
+          "type": "string",
+          "description": "표시 텍스트"
+        }
+      }
+    },
+    "mood_reference_image": {
+      "type": "string",
+      "description": "이미지의 분위기를 설명할 수 있는 참고 이미지 (URL 또는 base64 문자열)"
+    }
+  }
+}
+

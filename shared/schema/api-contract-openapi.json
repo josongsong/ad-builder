@@ -1,0 +1,296 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "PhotoShot Generation API",
+    "description": "이미지 생성 API 계약 정의",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/api/v1",
+      "description": "API v1"
+    }
+  ],
+  "paths": {
+    "/photoshots/generate": {
+      "post": {
+        "summary": "PhotoShot 이미지 생성 요청",
+        "description": "클라이언트에서 생성한 UUID를 받고, 서버에서도 고유 UUID를 생성하여 관리합니다. 출력 이미지는 서버 UUID 기반으로 저장됩니다.",
+        "operationId": "generatePhotoshot",
+        "tags": ["photoshots"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhotoShotGenerateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "이미지 생성 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhotoShotGenerateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "요청 검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "PhotoShotGenerateRequest": {
+        "type": "object",
+        "description": "PhotoShot 생성 요청 페이로드",
+        "properties": {
+          "client_request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "클라이언트에서 생성한 요청 고유 ID",
+            "nullable": true
+          },
+          "canvas": {
+            "type": "object",
+            "description": "캔버스 설정",
+            "nullable": true,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "aspect_ratio": {
+                "type": "string",
+                "nullable": true
+              },
+              "global_prompt": {
+                "type": "string"
+              },
+              "negative_prompt": {
+                "type": "string",
+                "default": ""
+              }
+            },
+            "required": ["id", "width", "height", "global_prompt"]
+          },
+          "elements": {
+            "type": "array",
+            "description": "오브젝트 요소 리스트",
+            "nullable": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "objects": {
+            "type": "array",
+            "description": "Canvas 오브젝트 리스트",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/CanvasObject"
+            }
+          },
+          "brand_profile": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "tone": {
+                "type": "string"
+              },
+              "primary_colors": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": []
+              }
+            },
+            "required": ["id", "tone"]
+          }
+        },
+        "additionalProperties": true
+      },
+      "PhotoShotGenerateResponse": {
+        "type": "object",
+        "description": "PhotoShot 생성 응답",
+        "properties": {
+          "client_request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "클라이언트에서 전달한 요청 ID",
+            "nullable": true
+          },
+          "server_task_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "서버에서 생성한 작업 고유 ID (이미지 저장 경로에 사용)"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "processing", "completed", "failed"],
+            "default": "pending",
+            "description": "작업 상태"
+          },
+          "message": {
+            "type": "string",
+            "nullable": true,
+            "description": "상태 메시지"
+          },
+          "estimated_time": {
+            "type": "integer",
+            "nullable": true,
+            "description": "예상 소요 시간 (초)"
+          }
+        },
+        "required": ["server_task_id", "status"]
+      },
+      "TaskStatus": {
+        "type": "object",
+        "description": "테스크 상태 정보",
+        "properties": {
+          "server_task_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "client_request_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "processing", "completed", "failed"]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "output_path": {
+            "type": "string",
+            "nullable": true,
+            "description": "생성된 이미지 출력 경로 (서버 UUID 기반)"
+          },
+          "metadata": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": true
+          }
+        },
+        "required": ["server_task_id", "status", "created_at", "updated_at"]
+      },
+      "CanvasObject": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["image_subject", "text_block"]
+          },
+          "role": {
+            "type": "string",
+            "nullable": true
+          },
+          "bbox": {
+            "$ref": "#/components/schemas/BBox"
+          },
+          "z_index": {
+            "type": "integer"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "reference_image_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "subject_strength": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "default": 0.8
+          },
+          "content": {
+            "type": "string",
+            "nullable": true
+          },
+          "copy_fixed": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": ["id", "type", "bbox", "z_index", "prompt"],
+        "additionalProperties": true
+      },
+      "BBox": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "integer"
+          },
+          "y": {
+            "type": "integer"
+          },
+          "w": {
+            "type": "integer"
+          },
+          "h": {
+            "type": "integer"
+          }
+        },
+        "required": ["x", "y", "w", "h"]
+      }
+    }
+  }
+}
+

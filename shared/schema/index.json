@@ -1,0 +1,6 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Complete Image Generation Schema",
+  "$ref": "./image-schema.json"
+}
+

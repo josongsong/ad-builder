@@ -1,0 +1,590 @@
+{
+  "samples": [
+    {
+      "name": "럭셔리 세럼 광고 (여름 컨셉)",
+      "description": "열대 해변 배경의 럭셔리 세럼 제품 광고",
+      "payload": {
+        "client_request_id": "req_summer_serum_001",
+        "canvas": {
+          "id": "canvas_summer_serum",
+          "width": 1080,
+          "height": 1920,
+          "aspect_ratio": "9:16",
+          "global_prompt": "summer luxury cosmetic hero image, tropical vibes, beach background with soft bokeh, warm golden hour lighting, fresh and energetic atmosphere",
+          "negative_prompt": "low quality, distorted bottle, unreadable text, dark shadows, blur, cluttered background"
+        },
+        "objects": [
+          {
+            "id": "obj_serum_bottle",
+            "type": "image_subject",
+            "role": "focus",
+            "bbox": {"x": 200, "y": 600, "w": 680, "h": 900},
+            "z_index": 10,
+            "prompt": "luxury serum bottle, clear glass, golden cap, water droplets on surface, crystal clear liquid inside, premium skincare packaging",
+            "subject_strength": 0.95
+          },
+          {
+            "id": "obj_brand_text",
+            "type": "text_block",
+            "role": "headline",
+            "bbox": {"x": 100, "y": 200, "w": 880, "h": 150},
+            "z_index": 20,
+            "prompt": "elegant serif font, gold foil texture, premium typography",
+            "content": "AQUA SERUM",
+            "copy_fixed": true
+          },
+          {
+            "id": "obj_subtext",
+            "type": "text_block",
+            "role": "subtitle",
+            "bbox": {"x": 150, "y": 1600, "w": 780, "h": 100},
+            "z_index": 15,
+            "prompt": "clean sans-serif font, white color, subtle shadow",
+            "content": "Hydrating Essential",
+            "copy_fixed": true
+          }
+        ],
+        "brand_profile": {
+          "id": "brand_luxury_skincare",
+          "tone": "luxury, minimalist, fresh",
+          "primary_colors": ["#FFD700", "#FFFFFF", "#87CEEB"]
+        }
+      }
+    },
+    {
+      "name": "미니멀 크림 광고",
+      "description": "깔끔한 스튜디오 배경의 미니멀 크림 제품",
+      "payload": {
+        "client_request_id": "req_minimal_cream_001",
+        "canvas": {
+          "id": "canvas_minimal_cream",
+          "width": 1080,
+          "height": 1080,
+          "aspect_ratio": "1:1",
+          "global_prompt": "minimalist studio photography, clean white background, soft diffused lighting, professional commercial quality, modern aesthetic",
+          "negative_prompt": "low quality, messy, cluttered, harsh shadows, distorted, unprofessional"
+        },
+        "objects": [
+          {
+            "id": "obj_cream_jar",
+            "type": "image_subject",
+            "role": "focus",
+            "bbox": {"x": 300, "y": 350, "w": 480, "h": 550},
+            "z_index": 10,
+            "prompt": "premium face cream jar, white ceramic container, rose gold lid, smooth texture, elegant minimal design, high-end packaging",
+            "subject_strength": 0.9
+          },
+          {
+            "id": "obj_product_name",
+            "type": "text_block",
+            "role": "headline",
+            "bbox": {"x": 150, "y": 150, "w": 780, "h": 120},
+            "z_index": 15,
+            "prompt": "modern sans-serif font, black color, clean typography",
+            "content": "PURE CREAM",
+            "copy_fixed": true
+          }
+        ],
+        "brand_profile": {
+          "id": "brand_minimal_beauty",
+          "tone": "minimalist, clean, modern",
+          "primary_colors": ["#FFFFFF", "#000000", "#D4AF37"]
+        }
+      }
+    },
+    {
+      "name": "고급 립스틱 광고",
+      "description": "블랙&골드 테마의 고급 립스틱 제품",
+      "payload": {
+        "client_request_id": "req_luxury_lipstick_001",
+        "canvas": {
+          "id": "canvas_luxury_lipstick",
+          "width": 1080,
+          "height": 1350,
+          "aspect_ratio": "4:5",
+          "global_prompt": "luxury makeup advertisement, elegant black background with subtle gradient, dramatic lighting, high-end beauty brand aesthetic, sophisticated atmosphere",
+          "negative_prompt": "low quality, cheap looking, poor lighting, distorted shape, blurry, unprofessional"
+        },
+        "objects": [
+          {
+            "id": "obj_lipstick_tube",
+            "type": "image_subject",
+            "role": "focus",
+            "bbox": {"x": 350, "y": 400, "w": 380, "h": 650},
+            "z_index": 10,
+            "prompt": "luxury lipstick tube, sleek black casing, gold accents, metallic finish, premium makeup packaging, perfect cylindrical shape",
+            "subject_strength": 0.95
+          },
+          {
+            "id": "obj_brand_logo",
+            "type": "text_block",
+            "role": "headline",
+            "bbox": {"x": 200, "y": 200, "w": 680, "h": 100},
+            "z_index": 20,
+            "prompt": "elegant script font, gold color, luxury typography",
+            "content": "ROUGE NOIR",
+            "copy_fixed": true
+          },
+          {
+            "id": "obj_tagline",
+            "type": "text_block",
+            "role": "subtitle",
+            "bbox": {"x": 250, "y": 1150, "w": 580, "h": 80},
+            "z_index": 15,
+            "prompt": "thin serif font, white color with gold outline",
+            "content": "The Art of Beauty",
+            "copy_fixed": true
+          }
+        ],
+        "brand_profile": {
+          "id": "brand_luxury_makeup",
+          "tone": "luxury, sophisticated, elegant",
+          "primary_colors": ["#000000", "#FFD700", "#FFFFFF"]
+        }
+      }
+    },
+    {
+      "name": "자연주의 아이크림",
+      "description": "자연 친화적 컨셉의 아이크림 광고",
+      "payload": {
+        "client_request_id": "req_natural_eyecream_001",
+        "canvas": {
+          "id": "canvas_natural_eyecream",
+          "width": 1080,
+          "height": 1080,
+          "aspect_ratio": "1:1",
+          "global_prompt": "natural organic beauty, soft green botanical background, gentle natural lighting, eco-friendly aesthetic, fresh and pure atmosphere",
+          "negative_prompt": "artificial, synthetic, harsh chemicals, dark, gloomy, low quality, distorted"
+        },
+        "objects": [
+          {
+            "id": "obj_eyecream_jar",
+            "type": "image_subject",
+            "role": "focus",
+            "bbox": {"x": 340, "y": 400, "w": 400, "h": 480},
+            "z_index": 10,
+            "prompt": "natural eye cream jar, frosted glass container, bamboo lid, organic skincare packaging, eco-friendly design, clean minimal aesthetic",
+            "subject_strength": 0.9
+          },
+          {
+            "id": "obj_product_title",
+            "type": "text_block",
+            "role": "headline",
+            "bbox": {"x": 150, "y": 180, "w": 780, "h": 130},
+            "z_index": 15,
+            "prompt": "organic style font, forest green color, natural typography",
+            "content": "NATURE'S EYE",
+            "copy_fixed": true
+          },
+          {
+            "id": "obj_botanical_accent",
+            "type": "image_subject",
+            "role": "supporting",
+            "bbox": {"x": 100, "y": 950, "w": 300, "h": 200},
+            "z_index": 5,
+            "prompt": "fresh green leaves, natural botanical elements, soft focus, organic details",
+            "subject_strength": 0.6
+          }
+        ],
+        "brand_profile": {
+          "id": "brand_natural_beauty",
+          "tone": "natural, organic, eco-friendly",
+          "primary_colors": ["#8FBC8F", "#FFFFFF", "#D2B48C"]
+        }
+      }
+    },
+    {
+      "name": "프리미엄 앰플 세트",
+      "description": "고급 앰플 제품 세트 광고",
+      "payload": {
+        "client_request_id": "req_premium_ampoule_001",
+        "canvas": {
+          "id": "canvas_premium_ampoule",
+          "width": 1350,
+          "height": 1080,
+          "aspect_ratio": "5:4",
+          "global_prompt": "premium skincare product photography, luxurious marble background, sophisticated studio lighting, high-end beauty editorial style, elegant composition",
+          "negative_prompt": "cheap, low quality, messy, cluttered, poor lighting, distorted bottles"
+        },
+        "objects": [
+          {
+            "id": "obj_ampoule_set",
+            "type": "image_subject",
+            "role": "focus",
+            "bbox": {"x": 400, "y": 300, "w": 550, "h": 650},
+            "z_index": 10,
+            "prompt": "luxury ampoule bottles set, amber glass vials, gold droppers, premium skincare packaging, elegant arrangement, professional product shot",
+            "subject_strength": 0.95
+          },
+          {
+            "id": "obj_main_title",
+            "type": "text_block",
+            "role": "headline",
+            "bbox": {"x": 100, "y": 150, "w": 500, "h": 100},
+            "z_index": 20,
+            "prompt": "elegant serif font, deep burgundy color, luxury typography",
+            "content": "PREMIUM AMPOULE",
+            "copy_fixed": true
+          },
+          {
+            "id": "obj_description",
+            "type": "text_block",
+            "role": "subtitle",
+            "bbox": {"x": 900, "y": 500, "w": 380, "h": 180},
+            "z_index": 15,
+            "prompt": "thin elegant font, gold color, sophisticated typography",
+            "content": "7-Day Intensive Care",
+            "copy_fixed": true
+          }
+        ],
+        "brand_profile": {
+          "id": "brand_premium_skincare",
+          "tone": "luxury, premium, sophisticated",
+          "primary_colors": ["#8B4513", "#FFD700", "#F5F5DC"]
+        }
+      }
+    },
+    {
+      "name": "인물 모델 화장품 광고",
+      "description": "인물 모델이 등장하는 럭셔리 화장품 브랜드 광고",
+      "payload": {
+        "client_request_id": "req_model_cosmetic_001",
+        "canvas": {
+          "id": "canvas_model_cosmetic",
+          "width": 1080,
+          "height": 1350,
+          "aspect_ratio": "4:5",
+          "global_prompt": "luxury beauty advertisement, elegant studio background, professional fashion photography, high-end cosmetic brand aesthetic, sophisticated and glamorous atmosphere",
+          "negative_prompt": "low quality, unprofessional, distorted face, blurry, poor lighting, cheap looking"
+        },
+        "objects": [
+          {
+            "id": "obj_model_face",
+            "type": "image_subject",
+            "role": "focus",
+            "bbox": {"x": 200, "y": 300, "w": 680, "h": 800},
+            "z_index": 10,
+            "prompt": "beautiful professional model, flawless skin, elegant makeup, confident expression, natural beauty, photorealistic portrait",
+            "subject_strength": 0.9
+          },
+          {
+            "id": "obj_product_lipstick",
+            "type": "image_subject",
+            "role": "supporting",
+            "bbox": {"x": 700, "y": 500, "w": 300, "h": 400},
+            "z_index": 15,
+            "prompt": "luxury lipstick product, premium packaging, elegant design, held gracefully by model",
+            "subject_strength": 0.85
+          },
+          {
+            "id": "obj_brand_name",
+            "type": "text_block",
+            "role": "headline",
+            "bbox": {"x": 100, "y": 150, "w": 500, "h": 100},
+            "z_index": 20,
+            "prompt": "elegant script logo font, gold color, luxury brand typography, sophisticated",
+            "content": "ÉLÉGANCE",
+            "copy_fixed": true
+          },
+          {
+            "id": "obj_headline",
+            "type": "text_block",
+            "role": "headline",
+            "bbox": {"x": 100, "y": 1200, "w": 880, "h": 80},
+            "z_index": 18,
+            "prompt": "bold serif font, white color with subtle shadow, premium typography",
+            "content": "Redefine Your Beauty",
+            "copy_fixed": true
+          },
+          {
+            "id": "obj_tagline",
+            "type": "text_block",
+            "role": "subtitle",
+            "bbox": {"x": 150, "y": 1280, "w": 780, "h": 50},
+            "z_index": 17,
+            "prompt": "thin elegant font, gold color, sophisticated",
+            "content": "Luxury Cosmetics Collection",
+            "copy_fixed": true
+          }
+        ],
+        "brand_profile": {
+          "id": "brand_elegance",
+          "tone": "luxury, elegant, sophisticated, glamorous",
+          "primary_colors": ["#FFD700", "#000000", "#FFFFFF"]
+        }
+      }
+    },
+    {
+      "name": "패션 브랜드 광고",
+      "description": "인물 모델과 패션 아이템이 등장하는 프리미엄 패션 브랜드 광고",
+      "payload": {
+        "client_request_id": "req_fashion_brand_001",
+        "canvas": {
+          "id": "canvas_fashion_brand",
+          "width": 1080,
+          "height": 1920,
+          "aspect_ratio": "9:16",
+          "global_prompt": "high-end fashion photography, minimalist urban background, dramatic lighting, editorial style, sophisticated and modern atmosphere",
+          "negative_prompt": "low quality, unprofessional, distorted, blurry, cluttered background, poor composition"
+        },
+        "objects": [
+          {
+            "id": "obj_model_full",
+            "type": "image_subject",
+            "role": "focus",
+            "bbox": {"x": 100, "y": 400, "w": 880, "h": 1200},
+            "z_index": 10,
+            "prompt": "professional fashion model, elegant pose, confident expression, wearing premium clothing, photorealistic full body shot",
+            "subject_strength": 0.95
+          },
+          {
+            "id": "obj_fashion_item",
+            "type": "image_subject",
+            "role": "supporting",
+            "bbox": {"x": 200, "y": 200, "w": 300, "h": 400},
+            "z_index": 12,
+            "prompt": "luxury handbag, premium leather, elegant design, sophisticated accessory",
+            "subject_strength": 0.8
+          },
+          {
+            "id": "obj_brand_logo",
+            "type": "text_block",
+            "role": "headline",
+            "bbox": {"x": 150, "y": 100, "w": 400, "h": 80},
+            "z_index": 20,
+            "prompt": "modern sans-serif logo font, black color, minimalist typography",
+            "content": "STUDIO NOIR",
+            "copy_fixed": true
+          },
+          {
+            "id": "obj_collection_name",
+            "type": "text_block",
+            "role": "headline",
+            "bbox": {"x": 100, "y": 1650, "w": 880, "h": 100},
+            "z_index": 18,
+            "prompt": "elegant serif font, white color, premium typography",
+            "content": "Autumn Collection 2024",
+            "copy_fixed": true
+          },
+          {
+            "id": "obj_cta",
+            "type": "text_block",
+            "role": "subtitle",
+            "bbox": {"x": 200, "y": 1750, "w": 680, "h": 60},
+            "z_index": 17,
+            "prompt": "bold modern font, gold color, call-to-action style",
+            "content": "Discover More",
+            "copy_fixed": true
+          }
+        ],
+        "brand_profile": {
+          "id": "brand_studio_noir",
+          "tone": "sophisticated, modern, minimalist, elegant",
+          "primary_colors": ["#000000", "#FFFFFF", "#FFD700"]
+        }
+      }
+    },
+    {
+      "name": "향수 브랜드 광고",
+      "description": "인물 모델과 향수 제품이 등장하는 프리미엄 향수 브랜드 광고",
+      "payload": {
+        "client_request_id": "req_perfume_brand_001",
+        "canvas": {
+          "id": "canvas_perfume_brand",
+          "width": 1080,
+          "height": 1350,
+          "aspect_ratio": "4:5",
+          "global_prompt": "luxury perfume advertisement, elegant dark background with soft lighting, sophisticated atmosphere, high-end fragrance brand aesthetic",
+          "negative_prompt": "low quality, unprofessional, distorted, blurry, cheap looking, cluttered"
+        },
+        "objects": [
+          {
+            "id": "obj_perfume_bottle",
+            "type": "image_subject",
+            "role": "focus",
+            "bbox": {"x": 350, "y": 400, "w": 380, "h": 600},
+            "z_index": 15,
+            "prompt": "luxury perfume bottle, crystal clear glass, elegant design, premium fragrance packaging, sophisticated bottle shape",
+            "subject_strength": 0.95
+          },
+          {
+            "id": "obj_model_portrait",
+            "type": "image_subject",
+            "role": "supporting",
+            "bbox": {"x": 100, "y": 200, "w": 300, "h": 400},
+            "z_index": 10,
+            "prompt": "elegant female model portrait, sophisticated expression, soft natural lighting, photorealistic",
+            "subject_strength": 0.75
+          },
+          {
+            "id": "obj_brand_name",
+            "type": "text_block",
+            "role": "headline",
+            "bbox": {"x": 200, "y": 150, "w": 680, "h": 100},
+            "z_index": 20,
+            "prompt": "elegant script font, gold color, luxury fragrance brand typography",
+            "content": "ESSENCE NOBLE",
+            "copy_fixed": true
+          },
+          {
+            "id": "obj_fragrance_name",
+            "type": "text_block",
+            "role": "headline",
+            "bbox": {"x": 150, "y": 1050, "w": 780, "h": 80},
+            "z_index": 18,
+            "prompt": "elegant serif font, white color, sophisticated typography",
+            "content": "Midnight Bloom",
+            "copy_fixed": true
+          },
+          {
+            "id": "obj_description",
+            "type": "text_block",
+            "role": "subtitle",
+            "bbox": {"x": 200, "y": 1130, "w": 680, "h": 60},
+            "z_index": 17,
+            "prompt": "thin elegant font, gold color, premium",
+            "content": "A Timeless Fragrance",
+            "copy_fixed": true
+          }
+        ],
+        "brand_profile": {
+          "id": "brand_essence_noble",
+          "tone": "luxury, sophisticated, elegant, timeless",
+          "primary_colors": ["#000000", "#FFD700", "#FFFFFF"]
+        }
+      }
+    },
+    {
+      "name": "스마트폰 브랜드 광고",
+      "description": "인물과 스마트폰 제품이 등장하는 프리미엄 스마트폰 브랜드 광고",
+      "payload": {
+        "client_request_id": "req_smartphone_brand_001",
+        "canvas": {
+          "id": "canvas_smartphone_brand",
+          "width": 1080,
+          "height": 1920,
+          "aspect_ratio": "9:16",
+          "global_prompt": "premium smartphone advertisement, modern tech aesthetic, clean minimalist background, professional product photography, innovative and sleek atmosphere",
+          "negative_prompt": "low quality, unprofessional, distorted, blurry, cluttered, outdated design"
+        },
+        "objects": [
+          {
+            "id": "obj_smartphone",
+            "type": "image_subject",
+            "role": "focus",
+            "bbox": {"x": 200, "y": 600, "w": 680, "h": 1000},
+            "z_index": 15,
+            "prompt": "premium smartphone device, sleek modern design, premium materials, elegant finish, professional product shot",
+            "subject_strength": 0.95
+          },
+          {
+            "id": "obj_person_hand",
+            "type": "image_subject",
+            "role": "supporting",
+            "bbox": {"x": 300, "y": 500, "w": 480, "h": 200},
+            "z_index": 10,
+            "prompt": "elegant hand holding smartphone, natural pose, photorealistic",
+            "subject_strength": 0.7
+          },
+          {
+            "id": "obj_brand_logo",
+            "type": "text_block",
+            "role": "headline",
+            "bbox": {"x": 150, "y": 200, "w": 400, "h": 80},
+            "z_index": 20,
+            "prompt": "modern tech logo font, sleek design, premium typography",
+            "content": "NEXUS",
+            "copy_fixed": true
+          },
+          {
+            "id": "obj_product_name",
+            "type": "text_block",
+            "role": "headline",
+            "bbox": {"x": 100, "y": 1650, "w": 880, "h": 100},
+            "z_index": 18,
+            "prompt": "bold modern font, white color, tech brand typography",
+            "content": "NEXUS Pro Max",
+            "copy_fixed": true
+          },
+          {
+            "id": "obj_tagline",
+            "type": "text_block",
+            "role": "subtitle",
+            "bbox": {"x": 150, "y": 1750, "w": 780, "h": 60},
+            "z_index": 17,
+            "prompt": "clean modern font, silver color, innovative",
+            "content": "Innovation Redefined",
+            "copy_fixed": true
+          }
+        ],
+        "brand_profile": {
+          "id": "brand_nexus",
+          "tone": "modern, innovative, sleek, premium",
+          "primary_colors": ["#000000", "#FFFFFF", "#00D4FF"]
+        }
+      }
+    },
+    {
+      "name": "라네즈 워터멜론밤 광고",
+      "description": "라네즈 워터멜론밤 제품 광고 (텍스트 영역 3개 포함)",
+      "payload": {
+        "client_request_id": "req_laneige_watermelon_001",
+        "canvas": {
+          "id": "canvas_laneige_watermelon",
+          "width": 1080,
+          "height": 1350,
+          "aspect_ratio": "4:5",
+          "global_prompt": "fresh and vibrant beauty advertisement, summer vibes, clean studio background with soft pink and green tones, professional cosmetic photography, youthful and energetic atmosphere",
+          "negative_prompt": "low quality, unprofessional, distorted product, blurry, dark shadows, cluttered background"
+        },
+        "objects": [
+          {
+            "id": "obj_watermelon_balm",
+            "type": "image_subject",
+            "role": "focus",
+            "bbox": {"x": 300, "y": 400, "w": 480, "h": 600},
+            "z_index": 10,
+            "prompt": "Laneige Watermelon Glow Lip Sleeping Mask, pink jar with watermelon design, fresh and vibrant packaging, premium Korean skincare product, glossy finish",
+            "subject_strength": 0.95
+          },
+          {
+            "id": "obj_brand_name",
+            "type": "text_block",
+            "role": "headline",
+            "bbox": {"x": 150, "y": 150, "w": 500, "h": 100},
+            "z_index": 20,
+            "prompt": "modern elegant sans-serif font, soft pink color with white outline, fresh and youthful typography",
+            "content": "LANEIGE",
+            "copy_fixed": true
+          },
+          {
+            "id": "obj_product_name",
+            "type": "text_block",
+            "role": "headline",
+            "bbox": {"x": 100, "y": 1100, "w": 880, "h": 100},
+            "z_index": 18,
+            "prompt": "bold modern font, vibrant pink color, energetic typography, premium beauty brand style",
+            "content": "Watermelon Glow Lip Sleeping Mask",
+            "copy_fixed": true
+          },
+          {
+            "id": "obj_tagline",
+            "type": "text_block",
+            "role": "subtitle",
+            "bbox": {"x": 150, "y": 1200, "w": 780, "h": 80},
+            "z_index": 17,
+            "prompt": "elegant script font, soft green color, fresh and natural typography",
+            "content": "Wake up to Juicy Lips",
+            "copy_fixed": true
+          }
+        ],
+        "brand_profile": {
+          "id": "brand_laneige",
+          "tone": "fresh, youthful, vibrant, Korean beauty",
+          "primary_colors": ["#FF69B4", "#90EE90", "#FFFFFF"]
+        }
+      }
+    }
+  ]
+}
+

@@ -1,0 +1,166 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Canvas Overall Tone, Lighting, and Brand Mood",
+  "type": "object",
+  "required": [
+    "overall_tone",
+    "lighting",
+    "background_material",
+    "camera",
+    "brand_mood",
+    "color_palette"
+  ],
+  "properties": {
+    "overall_tone": {
+      "type": "string",
+      "enum": [
+        "minimalist_luxury",
+        "high_end_commercial",
+        "clean_beauty",
+        "organic",
+        "clinical_derma"
+      ],
+      "description": "전체 무드"
+    },
+    "lighting": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "softbox_diffused",
+          "caustics_through_glass",
+          "rim_light",
+          "volumetric",
+          "natural_window_light"
+        ]
+      },
+      "minItems": 1,
+      "description": "조명 스타일 (1개 이상)"
+    },
+    "background_material": {
+      "type": "string",
+      "enum": [
+        "neutral_beige_stone",
+        "marble_white",
+        "matte_ceramic",
+        "frosted_glass",
+        "gradient_backdrop"
+      ],
+      "description": "배경/바닥 재질"
+    },
+    "camera": {
+      "type": "object",
+      "required": [
+        "lens",
+        "aperture_f",
+        "depth_of_field",
+        "angle"
+      ],
+      "properties": {
+        "lens": {
+          "type": "string",
+          "enum": [
+            "macro_100mm",
+            "standard_50mm",
+            "tele_85mm",
+            "wide_24mm"
+          ],
+          "description": "렌즈 화각 설정"
+        },
+        "aperture_f": {
+          "type": "number",
+          "enum": [1.4, 2.0, 2.8, 4.0],
+          "description": "조리개 값"
+        },
+        "depth_of_field": {
+          "type": "string",
+          "enum": [
+            "shallow",
+            "medium",
+            "deep"
+          ],
+          "description": "심도"
+        },
+        "angle": {
+          "type": "string",
+          "enum": [
+            "eye_level",
+            "low_angle",
+            "high_angle",
+            "flat_lay",
+            "forty_five_degree"
+          ],
+          "description": "촬영 앵글"
+        },
+        "movement": {
+          "type": "string",
+          "enum": [
+            "static",
+            "slow_pan",
+            "zoom_in",
+            "orbit"
+          ],
+          "description": "영상용 옵션"
+        }
+      }
+    },
+    "brand_mood": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "aesop_style",
+          "clean_beauty",
+          "sephora_style",
+          "scandi_minimal"
+        ]
+      },
+      "minItems": 1,
+      "description": "브랜드 톤 (1개 이상)"
+    },
+    "color_palette": {
+      "type": "object",
+      "required": [
+        "primary_colors"
+      ],
+      "properties": {
+        "primary_colors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "minItems": 1,
+          "description": "기본 색상(HEX)"
+        },
+        "accent_colors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "description": "포인트 색상"
+        },
+        "temperature": {
+          "type": "string",
+          "enum": [
+            "warm",
+            "neutral",
+            "cool"
+          ],
+          "description": "색온도"
+        },
+        "saturation": {
+          "type": "string",
+          "enum": [
+            "muted",
+            "balanced",
+            "vivid"
+          ],
+          "description": "채도"
+        }
+      }
+    }
+  }
+}
+
